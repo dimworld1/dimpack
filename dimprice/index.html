@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dimworld tech | Professional Web Design Packages</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000;
+            color: #F8F8F8;
+        }
+
+        /* Custom dark theme colors inspired by Lumora */
+        :root {
+            --dark-bg: #1A1A1A;
+            --card-bg: #2C2C2C;
+            --accent-color: #FBBF24; /* Tailwind amber-400 */
+            --text-color: #F8F8F8;
+            --secondary-text: #AAAAAA;
+            --border-radius-lg: 20px;
+            --border-radius-xl: 30px;
+            --padding-base: 20px;
+        }
+
+        /* Slideshow container */
+        .slideshow-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        /* Slideshow images */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            animation: kenburns 20s infinite;
+        }
+        .slide.active {
+            opacity: 1;
+        }
+
+        @keyframes kenburns {
+            0% {
+                transform: scale(1) translate(0, 0);
+            }
+            50% {
+                transform: scale(1.1) translate(-2%, 2%);
+            }
+            100% {
+                transform: scale(1) translate(0, 0);
+            }
+        }
+    
+        /* Custom card styling inspired by Lumora dashboard */
+        .package-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-xl);
+            padding: 3rem 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .package-title {
+            color: var(--accent-color);
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .package-price {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .package-description {
+            color: var(--secondary-text);
+            margin-bottom: 2rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            color: var(--text-color);
+        }
+
+        .feature-list li svg {
+            color: var(--accent-color);
+            margin-right: 0.75rem;
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+
+        .choose-btn {
+            background-color: var(--accent-color);
+            color: var(--dark-bg);
+            font-weight: 700;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            text-align: center;
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        .choose-btn:hover {
+            background-color: #F8B400;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <header class="bg-gray-900 bg-opacity-80 backdrop-blur-md sticky top-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-bold text-white flex items-center gap-2">
+                <i class="fas fa-cubes text-amber-400"></i> dimworld tech
+            </a>
+            <ul class="hidden md:flex items-center space-x-8">
+                <li><a href="#packages" class="hover:text-amber-400 transition-colors">Packages</a></li>
+                <li><a href="#contact" class="bg-amber-500 hover:bg-amber-600 text-gray-900 font-bold py-2 px-4 rounded-lg transition-colors">Get a Quote</a></li>
+            </ul>
+            <button id="mobile-menu-button" class="md:hidden text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#packages" class="block py-2 hover:text-amber-400 transition-colors">Packages</a>
+            <a href="#contact" class="block mt-2 bg-amber-500 hover:bg-amber-600 text-gray-900 font-bold py-2 px-4 rounded-lg transition-colors text-center">Get a Quote</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Full-Screen Slideshow Hero Section -->
+        <section id="home" class="relative h-screen flex items-center justify-center text-center overflow-hidden">
+            <div class="slideshow-container">
+                <div class="slide active" style="background-image: url('https://placehold.co/1920x1080/2d3748/e2e8f0?text=WebDev+Concept+1');"></div>
+                <div class="slide" style="background-image: url('https://placehold.co/1920x1080/4a5568/e2e8f0?text=WebDev+Concept+2');"></div>
+                <div class="slide" style="background-image: url('https://placehold.co/1920x1080/718096/e2e8f0?text=WebDev+Concept+3');"></div>
+                <div class="slide" style="background-image: url('https://placehold.co/1920x1080/2f4f4f/e0ffff?text=WebDev+Concept+4');"></div>
+            </div>
+            <div class="absolute inset-0 bg-black opacity-70"></div>
+            <div class="relative z-10 px-4">
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-4 animate-fade-in-up">Crafting Digital Experiences That Inspire</h1>
+                <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-8 animate-fade-in-up-delay">From simple informational sites to complex enterprise platforms, we build web solutions that drive growth and deliver results.</p>
+                <a href="#packages" class="bg-amber-500 hover:bg-amber-600 text-gray-900 font-bold py-3 px-8 rounded-full text-lg transition-transform transform hover:scale-105 inline-block">View Our Packages</a>
+            </div>
+        </section>
+
+        <!-- Packages Section with "Lumora" Styling -->
+        <section id="packages" class="py-24 bg-gray-900">
+            <div class="container mx-auto px-6 max-w-7xl">
+                <h2 class="text-4xl font-extrabold text-center mb-4 text-white">Our Web Design Packages</h2>
+                <p class="text-center text-gray-400 max-w-2xl mx-auto mb-16">We offer a range of solutions to fit your needs, from local businesses to international enterprises. Choose the plan that's right for you.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <!-- Local Packages Container -->
+                    <div>
+                        <h3 class="text-3xl font-bold mb-8 text-center md:text-left text-white">Local Packages</h3>
+                        <div class="space-y-8">
+                            <!-- Bronze Package -->
+                            <div class="package-card">
+                                <h4 class="package-title">Bronze Package</h4>
+                                <p class="package-price">$59.9 – $120</p>
+                                <p class="package-description">Basic 3-4 page informational website with essential features.</p>
+                                <ul class="feature-list">
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg> 3–4 page website.</li>
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg> Responsive design.</li>
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg> Basic contact form.</li>
+                                </ul>
+                                <a href="#contact" class="choose-btn mt-auto">Choose Plan</a>
+                            </div>
+                            <!-- Silver Package -->
+                            <div class="package-card relative">
+                                <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-amber-400 text-gray-900 text-xs font-bold px-4 py-1 rounded-full">MOST POPULAR</div>
+                                <h4 class="package-title">Silver Package</h4>
+                                <p class="package-price">$599.9 – $2,000</p>
+                                <p class="package-description">Business-level website with advanced features and free hosting.</p>
+                                <ul class="feature-list">
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg> 6–8 page website with advanced design.</li>
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg> Free hosting included.</li>
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg> 6 months of free support & warranty.</li>
+                                </ul>
+                                <a href="#contact" class="choose-btn mt-auto">Choose Plan</a>
+                            </div>
+                            <!-- Gold Package -->
+                            <div class="package-card">
+                                <h4 class="package-title">Gold Package</h4>
+                                <p class="package-price">$2,999.9 – $7,000+</p>
+                                <p class="package-description">Prestige-level, fully customized website with luxury features.</p>
+                                <ul class="feature-list">
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg> 12+ pages with luxury design{structured and functional}.</li>
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg> E-commerce, booking, dashboards.</li>
+                                     <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg> 7 months of free support & warranty.</li>
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg> Free Hosting + Free Domain.</li>
+                                </u>
+                                <a href="#contact" class="choose-btn mt-auto">Choose Plan</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- International Packages Container -->
+                    <div>
+                        <h3 class="text-3xl font-bold mb-8 text-center md:text-left text-white">International Packages</h3>
+                        <div class="space-y-8">
+                            <!-- Bronze Package -->
+                            <div class="package-card">
+                                <h4 class="package-title">Bronze Package</h4>
+                                <p class="package-price">$300 – $700</p>
+                                <p class="package-description">Professional website for a global audience.</p>
+                                <ul class="feature-list">
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg> 3-4 page professional website.</li>
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg> Modern, responsive design + good structure.</li>
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg> Domain: Client pays separately.</li>
+                                     <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg> free hosting + 3 months free maintenance.</li>
+                                </ul>
+                                <a href="#contact" class="choose-btn mt-auto">Choose Plan</a>
+                            </div>
+                            <!-- Silver Package -->
+                            <div class="package-card">
+                                <h4 class="package-title">Silver Package</h4>
+                                <p class="package-price">$3,000 – $7,000</p>
+                                <p class="package-description">Business website with simple e-commerce features and free hosting.</p>
+                                <ul class="feature-list">
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg> 6–8 page business website.</li>
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg> avg e-commerce features.</li>
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg> 6 months of free support & warranty.</li>
+                                     <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg> free hosting + free domains.</li>
+                                      <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg> advanced websites{designs,structure,layouts}.</li>
+                                </ul>
+                                <a href="#contact" class="choose-btn mt-auto">Choose Plan</a>
+                            </div>
+                            <!-- Gold Package -->
+                            <div class="package-card">
+                                <h4 class="package-title">Gold Package</h4>
+                                <p class="package-price">$5,000 – $60,000+</p>
+                                <p class="package-description">Fully tailored enterprise-level website with premium features.</p>
+                                <ul class="feature-list">
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg> 12+ pages or custom development.</li>
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg> Advanced integrations.</li>
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg> Free Hosting + Free Domain.</li>
+                                     <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg> advanced backend and frontend website.</li>
+                                      <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg> 7 months free maintenance.</li>
+                                </ul>
+                                <a href="#contact" class="choose-btn mt-auto">Choose Plan</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <footer id="contact" class="bg-gray-950 text-gray-400 py-12">
+            <div class="container mx-auto px-6 text-center">
+                <h3 class="text-3xl font-bold text-white mb-4">Ready to Start Your Project?</h3>
+                <p class="mb-8 max-w-2xl mx-auto">Let's build something amazing together. Contact us for a free, no-obligation quote.</p>
+                <a href="https://wa.me/250735832022?text=Hi!%20I%20saw%20your%20packages%20and%20am%20interested." target="_blank" rel="noopener noreferrer" class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-full text-lg transition-transform transform hover:scale-105 inline-flex items-center space-x-2">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>Chat on WhatsApp</span>
+                </a>
+                
+                <div class="flex items-center justify-center mt-8 text-gray-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <span>Kigali, Rwanda</span>
+                </div>
+
+                <div class="mt-8 pt-8 border-t border-gray-700">
+                    <p>&copy; 2025 dimworld tech. All Rights Reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Slideshow functionality
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+        const imageUrls = [
+            'https://placehold.co/1920x1080/2d3748/e2e8f0?text=WebDev+Concept+1',
+            'https://placehold.co/1920x1080/4a5568/e2e8f0?text=WebDev+Concept+2',
+            'https://placehold.co/1920x1080/718096/e2e8f0?text=WebDev+Concept+3',
+            'https://placehold.co/1920x1080/2f4f4f/e0ffff?text=WebDev+Concept+4'
+        ];
+
+        slides.forEach((slide, index) => {
+            slide.style.backgroundImage = `url('${imageUrls[index]}')`;
+        });
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === index) {
+                    slide.classList.add('active');
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        setInterval(nextSlide, 5000); // Change slide every 5 seconds
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when a link is clicked
+        mobileMenu.addEventListener('click', (e) => {
+            if (e.target.tagName === 'A') {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+    </script>
+
+</body>
+</html>
